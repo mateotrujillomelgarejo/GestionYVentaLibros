@@ -1,0 +1,11 @@
+<h2>📦 Mis Pedidos</h2>
+    <ul>
+      <li *ngFor="let o of orders">
+        Pedido #{{ o.id }} - Total: S/. {{ o.total }} - {{ o.createdAt }}
+        <ul>
+          <li *ngFor="let i of o.items">
+            {{ i.titulo }} x {{ i.quantity }} = {{ i.precio * i.quantity }}
+          </li>
+        </ul>
+      </li>
+    </ul>

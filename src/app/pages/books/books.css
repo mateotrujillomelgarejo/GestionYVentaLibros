@@ -1,0 +1,135 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Georgia', serif;
+}
+
+/* Header */
+.header {
+  background: #4a2c82;
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+}
+
+.nav-links a.active {
+  border-bottom: 2px solid #fff;
+}
+
+/* Contenedor */
+.contenedor {
+  padding: 40px;
+}
+
+.contenedor h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #4a2c82;
+  text-align: center;
+}
+
+/* Buscador */
+.busqueda {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.busqueda input {
+  padding: 10px;
+  width: 300px;
+  border: 1px solid #4a2c82;
+  border-radius: 5px 0 0 5px;
+  outline: none;
+}
+
+.busqueda button {
+  padding: 10px 15px;
+  background: #4a2c82;
+  color: white;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+}
+
+/* Libros Grid */
+.libros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.libro-card {
+  background: #f8f8f8;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.libro-card:hover {
+  transform: scale(1.05);
+}
+
+.libro-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.libro-card h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #4a2c82;
+}
+
+.descripcion {
+  font-size: 0.9rem;
+  margin: 10px 0;
+  color: #444;
+}
+
+.btn-ver {
+  background: #4a2c82;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-ver:hover {
+  background: #372063;
+}
+
+/* Footer */
+.footer {
+  background: #4a2c82;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  margin-top: 40px;
+}

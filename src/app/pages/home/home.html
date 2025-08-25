@@ -1,0 +1,40 @@
+<!-- Encabezado -->
+<header class="header">
+  <div class="logo">📚 Librería Virtual</div>
+  <nav class="navbar">
+    <a routerLink="/">Inicio</a>
+    <a routerLink="/books">Catálogo</a>
+    <a *ngIf="auth.isLoggedIn()" routerLink="/orders">Mis Pedidos</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin">Admin</a>
+    <a *ngIf="!auth.isLoggedIn()" routerLink="/login">Iniciar Sesión</a>
+    <a *ngIf="!auth.isLoggedIn()" routerLink="/register">Registrarse</a>
+    <a *ngIf="auth.isLoggedIn()" (click)="logout()">Cerrar Sesión</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Bienvenido a la Librería Virtual</h1>
+    <p>Explora, descubre y disfruta de nuestra colección de libros digitales</p>
+  </div>
+</section>
+
+<!-- Catálogo de libros destacados -->
+<main class="catalogo">
+  <h2>Libros Destacados</h2>
+  <div class="libros-grid">
+    <div class="libro" *ngFor="let book of books">
+      <img [src]="book.imagenUrl || 'https://picsum.photos/200/300?random=' + book.id" [alt]="book.titulo">
+      <h3>{{ book.titulo }}</h3>
+      <p>Autor: {{ book.autor }}</p>
+      <p><strong>S/. {{ book.precio }}</strong></p>
+    </div>
+  </div>
+</main>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 Librería Virtual - Todos los derechos reservados</p>
+</footer>

@@ -1,0 +1,34 @@
+<div class="login-container">
+  <div class="login-box">
+    <h1 class="title">📚 Librería Virtual</h1>
+    <p class="subtitle">Inicia sesión para gestionar tus libros</p>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label for="usuario">Usuario</label>
+      <input 
+        type="text" 
+        id="usuario" 
+        name="username" 
+        [(ngModel)]="username"
+        placeholder="Ingresa tu usuario" 
+        required
+      />
+
+      <label for="password">Contraseña</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        [(ngModel)]="password"
+        placeholder="Ingresa tu contraseña" 
+        required
+      />
+
+      <button type="submit" class="btn-login">Ingresar</button>
+    </form>
+
+    <p class="register-link">
+      ¿No tienes cuenta? <a routerLink="/register">Regístrate</a>
+    </p>
+  </div>
+</div>

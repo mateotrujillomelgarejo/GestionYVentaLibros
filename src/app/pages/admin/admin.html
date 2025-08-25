@@ -1,0 +1,7 @@
+<h1>👑 Panel de Administración</h1>
+<nav>
+  <a routerLink="/admin/books">Gestionar Libros</a> |
+  <a routerLink="/admin/categorias">Gestionar Categorías</a> |
+  <a routerLink="/admin/editoriales">Gestionar Editoriales</a>
+</nav>
+<button *ngIf="auth.isLoggedIn()" (click)="logout()">Cerrar sesión</button>

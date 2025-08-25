@@ -1,0 +1,39 @@
+<header class="header">
+  <h1 class="logo">📚 Librería Virtual</h1>
+  <nav>
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active">Inicio</a></li>
+      <li><a routerLink="/books" routerLinkActive="active">Libros</a></li>
+      <li><a routerLink="/login" routerLinkActive="active">Iniciar Sesion</a></li>
+      <li><a routerLink="/register" routerLinkActive="active">Registrarse</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="contenedor">
+  <h2>Catálogo de Libros</h2>
+
+  <!-- Buscador -->
+  <div class="busqueda">
+    <input type="text" 
+       [value]="searchTerm()" 
+       (input)="searchTerm.set($any($event.target).value)" 
+       placeholder="Buscar libro por título, autor...">
+    <button>🔍</button>
+  </div>
+
+  <!-- Lista de libros -->
+  <div class="libros-grid">
+    <div class="libro-card" *ngFor="let book of filteredBooks()">
+      <img [src]="book.imagenUrl || 'https://picsum.photos/200/300?random=' + book.id_libro" [alt]="book.titulo">
+      <h3>{{ book.titulo }}</h3>
+      <p>Autor: {{ book.autor }}</p>
+      <p class="descripcion">{{ book.descripcion }}</p>
+      <button class="btn-ver" [routerLink]="['/book', book.id_libro]">Ver más</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2025 Librería Virtual - Todos los derechos reservados</p>
+</footer>
